@@ -47,7 +47,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   const body = await req.json();
   const parsed = noteSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ errors: parsed.error.errors }, { status: 422 });
+  if (!parsed.success) return NextResponse.json({ errors: parsed.error.issues }, { status: 422 });
 
   const [note] = await prisma.$transaction([
     prisma.note.create({

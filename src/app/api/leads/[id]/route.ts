@@ -45,7 +45,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
   const body = await req.json();
   const parsed = updateLeadSchema.safeParse(body);
-  if (!parsed.success) return NextResponse.json({ errors: parsed.error.errors }, { status: 422 });
+  if (!parsed.success) return NextResponse.json({ errors: parsed.error.issues }, { status: 422 });
 
   const data = parsed.data;
 

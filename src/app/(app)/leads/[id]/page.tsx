@@ -226,7 +226,7 @@ export default function LeadDetailPage({ params }: { params: Promise<{ id: strin
                 id="assign-select"
                 className="select"
                 value={lead.assignedToId ?? ""}
-                onChange={(e) => updateLead({ assignedToId: e.target.value || null })}
+                onChange={(e) => updateLead({ assignedToId: e.target.value || undefined })}
                 disabled={updating}
               >
                 <option value="">Unassigned</option>
