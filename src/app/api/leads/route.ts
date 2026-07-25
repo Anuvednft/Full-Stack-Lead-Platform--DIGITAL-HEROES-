@@ -29,7 +29,11 @@ export async function POST(req: NextRequest) {
     if (err instanceof z.ZodError) {
       return NextResponse.json({ errors: err.issues }, { status: 422 });
     }
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+    console.error("POST /api/leads error:", err);
+    return NextResponse.json(
+      { error: "Internal server error", details: String(err) },
+      { status: 500 }
+    );
   }
 }
 
