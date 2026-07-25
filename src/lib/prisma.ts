@@ -17,7 +17,9 @@ function makePrismaClient() {
   const pool = new Pool({
     connectionString,
     ssl: { rejectUnauthorized: false },
-    max: 1,
+    max: 5,
+    connectionTimeoutMillis: 10000,
+    idleTimeoutMillis: 30000,
   });
   const adapter = new PrismaPg(pool);
   return new PrismaClient({ adapter });
@@ -29,9 +31,6 @@ const globalForPrisma = globalThis as unknown as {
 
 export const prisma = globalForPrisma.prisma ?? makePrismaClient();
 
-// Cache in dev to avoid too many connections from HMR
-// In production (Vercel), each serverless invocation is isolated anyway
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+// Always cache in globalThis (even in production) to reuse pool across warm serverless lambdas
+globalForPrisma.prisma = prisma;
 
