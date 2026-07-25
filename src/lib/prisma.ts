@@ -3,8 +3,14 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 
 function createPrismaClient() {
-  const connectionString = process.env.DATABASE_URL || "postgresql://postgres:Ved72528180@db.dnauklagmkcarsklejsd.supabase.co:5432/postgres";
-  const pool = new Pool({ connectionString });
+  const connectionString =
+    process.env.DATABASE_URL ||
+    "postgresql://postgres:Ved72528180@db.dnauklagmkcarsklejsd.supabase.co:5432/postgres";
+  const pool = new Pool({
+    connectionString,
+    ssl: { rejectUnauthorized: false },
+    connectionTimeoutMillis: 10000,
+  });
   const adapter = new PrismaPg(pool);
   return new PrismaClient({ adapter });
 }
