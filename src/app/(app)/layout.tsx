@@ -14,9 +14,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <SessionProvider session={session}>
-      <div style={{ display: "flex", minHeight: "100vh" }}>
+      <div className="app-layout" style={{ display: "flex", minHeight: "100vh" }}>
         <Sidebar role={session.user.role as string} userName={session.user.name ?? ""} />
-        <main style={{ flex: 1, overflowY: "auto", padding: "2rem", maxHeight: "100vh" }}>
+        <main className="app-main">
           {children}
         </main>
       </div>
