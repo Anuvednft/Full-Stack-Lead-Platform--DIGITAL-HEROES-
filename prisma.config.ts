@@ -9,7 +9,7 @@ export default defineConfig({
     adapter: () => {
       const connectionString =
         process.env.DATABASE_URL ||
-        "postgresql://postgres:Ved72528180@db.dnauklagmkcarsklejsd.supabase.co:5432/postgres";
+        "postgresql://postgres:Ved72528180@db.dnauklagmkcarsklejsd.supabase.co:6543/postgres";
       return new PrismaPg(new Pool({ connectionString, ssl: { rejectUnauthorized: false } }));
     },
   },
