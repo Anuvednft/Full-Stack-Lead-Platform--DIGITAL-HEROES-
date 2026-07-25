@@ -10,7 +10,10 @@ export default defineConfig({
       let connectionString =
         process.env.DATABASE_URL ||
         "postgresql://postgres:Ved72528180@db.dnauklagmkcarsklejsd.supabase.co:6543/postgres";
-      connectionString = connectionString.replace(":5432", ":6543");
+      connectionString = connectionString.replace(":5432", "");
+      if (!connectionString.includes(":6543")) {
+        connectionString = connectionString.replace(".supabase.co", ".supabase.co:6543");
+      }
       return new PrismaPg(new Pool({ connectionString, ssl: { rejectUnauthorized: false } }));
     },
   },

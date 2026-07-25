@@ -6,7 +6,11 @@ function getConnectionString() {
   let url =
     process.env.DATABASE_URL ||
     "postgresql://postgres:Ved72528180@db.dnauklagmkcarsklejsd.supabase.co:6543/postgres";
-  return url.replace(":5432", ":6543");
+  url = url.replace(":5432", "");
+  if (!url.includes(":6543")) {
+    url = url.replace(".supabase.co", ".supabase.co:6543");
+  }
+  return url;
 }
 
 function createPrismaClient() {
