@@ -2,7 +2,7 @@
 
 A modern, full-stack lead management application for small sales teams — built with **Next.js 14**, **Prisma**, **NextAuth v5**, and **PostgreSQL**.
 
-> **Live URL**: `https://leadpilot.asciipaws.xyz`
+> **Live URL**: `https://lead-platform-gules.vercel.app`
 > **Built for Digital Heroes Training Task** — [digitalheroesco.com](https://digitalheroesco.com)
 
 ---
