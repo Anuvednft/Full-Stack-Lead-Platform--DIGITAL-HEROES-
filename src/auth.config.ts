@@ -39,5 +39,7 @@ export const authConfig: NextAuthConfig = {
       return session;
     },
   },
+  trustHost: true,
+  secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET || "knqKl1rlSteIT+8hgaMWB6bOfxEZE+APYLwT4IkLNk8=",
   session: { strategy: "jwt" },
 };
